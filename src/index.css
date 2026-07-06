@@ -30,7 +30,7 @@
   min-width: 350px;
   width: fit-content;
   top: 100%;
-  right: 0;
+  right: -30px; /* 👈 Cambia aquí de 0 a -30px (o el número que quieras) */
   left: unset;
   margin-left: unset;
   margin-right: unset;
@@ -255,6 +255,7 @@ button {
 button,
 [type=button] {
   -webkit-appearance: button;
+  appearance: button; /* Soluciona la advertencia estándar de CSS */
 }
 button:not(:disabled),
 [type=button]:not(:disabled) {
@@ -299,6 +300,7 @@ button:not(:disabled),
 ::file-selector-button {
   font: inherit;
   -webkit-appearance: button;
+  appearance: button;
 }
 
 .display-2 {
@@ -315,8 +317,14 @@ button:not(:disabled),
 .img-fluid {
   max-width: 100%;
   height: auto;
+  transition: transform 0.3s ease, filter 0.3s ease; /* Hace que el movimiento sea suave */
 }
 
+/* Efecto al pasar el mouse por encima de la guitarra */
+.img-fluid:hover {
+  transform: translateY(-8px) scale(1.02); /* Eleva la guitarra y la agranda un 2% */
+  filter: drop-shadow(0px 12px 20px rgba(0, 0, 0, 0.2)); /* Crea una sombra realista con la silueta de la guitarra */
+}
 
 .container-xl {
   --bs-gutter-x: 1.5rem;

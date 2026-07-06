@@ -2,13 +2,29 @@
 import { useState, useEffect } from "react"
 import Guitar from "./components/Guitar"
 import Header from "./components/Header"
-import { db } from "./data/db"
+import { supabase } from "./lib/supabase"
 
 function App() {
-
-  const [data, setData] = useState(db)
+  const [data, setData] = useState([])
   const [cart, setCart] = useState([])
-  // ... (Tus estados de data y cart siguen igual arriba)
+
+  // AQUÍ pegamos el useEffect que traerá las guitarras desde Supabase:
+  useEffect(() => {
+    const obtenerGuitarras = async () => {
+      const { data: guitarras, error } = await supabase
+        .from('guitarras')
+        .select('*')
+        .order('id', { ascending: true })
+
+      if (error) {
+        console.error("Error al conectar con Supabase:", error)
+      } else {
+        setData(guitarras)
+      }
+    }
+    obtenerGuitarras()
+  }, [])
+
 
   function addToCart(item) {
     const itemExists = cart.findIndex(guitar => guitar.id === item.id)
