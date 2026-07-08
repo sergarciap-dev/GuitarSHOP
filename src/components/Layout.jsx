@@ -37,13 +37,31 @@ export default function Layout({ cart, clearCart, removeFromCart, increaseQuanti
                         {/* Lado Derecho: Enlaces Limpios a Redes Sociales */}
                         <div className="col-md-6 text-center text-md-end">
                             <div className="d-flex justify-content-center justify-content-md-end gap-4">
-                                <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-uppercase fw-semibold small tracking-wider text-decoration-none custom-footer-link" style={{ color: '#94a3b8', transition: 'color 0.2s' }}>
+                                <a
+                                    href="https://www.instagram.com/fender/?hl=es"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="text-uppercase fw-semibold small tracking-wider text-decoration-none custom-footer-link"
+                                    style={{ color: '#94a3b8', transition: 'color 0.2s' }}
+                                >
                                     Instagram
                                 </a>
-                                <a href="https://youtube.com" target="_blank" rel="noreferrer" className="text-uppercase fw-semibold small tracking-wider text-decoration-none custom-footer-link" style={{ color: '#94a3b8', transition: 'color 0.2s' }}>
+                                <a
+                                    href="https://www.youtube.com/@Tusclasesdeguitarra"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="text-uppercase fw-semibold small tracking-wider text-decoration-none custom-footer-link"
+                                    style={{ color: '#94a3b8', transition: 'color 0.2s' }}
+                                >
                                     YouTube
                                 </a>
-                                <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-uppercase fw-semibold small tracking-wider text-decoration-none custom-footer-link" style={{ color: '#94a3b8', transition: 'color 0.2s' }}>
+                                <a
+                                    href="https://www.facebook.com/Fender"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="text-uppercase fw-semibold small tracking-wider text-decoration-none custom-footer-link"
+                                    style={{ color: '#94a3b8', transition: 'color 0.2s' }}
+                                >
                                     Facebook
                                 </a>
                             </div>
