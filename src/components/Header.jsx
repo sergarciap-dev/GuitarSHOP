@@ -19,7 +19,7 @@ export default function Header({ cart, addToCart, clearCart, removeFromCart, inc
         try {
             console.log("Enviando al checkout las guitarras:", cart);
 
-            // 1. Llamamos a tu Edge Function de Supabase
+            // 1. Llamamos a la Edge Function de Supabase
             const response = await fetch('https://kkufgfaiqijzuqmxmjrx.supabase.co/functions/v1/stripe-checkout', {
                 method: 'POST',
                 headers: {

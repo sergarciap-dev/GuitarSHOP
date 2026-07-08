@@ -1,42 +1,56 @@
-
-import { useState, useEffect } from "react"
-import Guitar from "./components/Guitar"
-import Header from "./components/Header"
+import { useState, useEffect, lazy, Suspense } from "react"
+import { BrowserRouter, Routes, Route } from "react-router-dom"
 import { supabase } from "./lib/supabase"
 
-function App() {
+import Layout from "./components/Layout"
+import Inicio from "./components/Inicio"
+import Tienda from "./components/Tienda"
+
+// Usamos Lazy Loading para aislar el componente y romper el bucle de inicialización
+const Nosotros = lazy(() => import("./components/Nosotros"))
+const Cursos = lazy(() => import("./components/Cursos"))
+const Soporte = lazy(() => import("./components/Soporte"))
+
+export default function App() {
   const [data, setData] = useState([])
-  const [cart, setCart] = useState([])
+  const [cart, setCart] = useState(() => {
+    const localStorageCart = localStorage.getItem('cart')
+    return localStorageCart ? JSON.parse(localStorageCart) : []
+  })
 
-  // AQUÍ pegamos el useEffect que traerá las guitarras desde Supabase:
+  const MIN_ITEMS = 1
+  const MAX_ITEMS = 5
+
   useEffect(() => {
-    const obtenerGuitarras = async () => {
-      const { data: guitarras, error } = await supabase
-        .from('guitarras')
-        .select('*')
-        .order('id', { ascending: true })
-
-      if (error) {
-        console.error("Error al conectar con Supabase:", error)
-      } else {
-        setData(guitarras)
-      }
-    }
-    obtenerGuitarras()
+    getGuitarras()
   }, [])
 
+  useEffect(() => {
+    localStorage.setItem('cart', JSON.stringify(cart))
+  }, [cart])
+
+  async function getGuitarras() {
+    const { data: guitarras, error } = await supabase
+      .from('guitarras')
+      .select('*')
+
+    if (error) {
+      console.error("Error cargando guitarras:", error)
+    } else {
+      setData(guitarras)
+    }
+  }
 
   function addToCart(item) {
     const itemExists = cart.findIndex(guitar => guitar.id === item.id)
     if (itemExists >= 0) {
+      if (cart[itemExists].quantity >= MAX_ITEMS) return
       const updatedCart = [...cart]
-      updatedCart[itemExists] = {
-        ...updatedCart[itemExists],
-        quantity: updatedCart[itemExists].quantity + 1
-      }
+      updatedCart[itemExists].quantity++
       setCart(updatedCart)
     } else {
-      setCart([...cart, { ...item, quantity: 1 }])
+      item.quantity = 1
+      setCart([...cart, item])
     }
   }
 
@@ -44,68 +58,91 @@ function App() {
     setCart(prevCart => prevCart.filter(guitar => guitar.id !== id))
   }
 
+  function decreaseQuantity(id) {
+    const updatedCart = cart.map(item => {
+      if (item.id === id && item.quantity > MIN_ITEMS) {
+        return { ...item, quantity: item.quantity - 1 }
+      }
+      return item
+    })
+    setCart(updatedCart)
+  }
+
+  function increaseQuantity(id) {
+    const updatedCart = cart.map(item => {
+      if (item.id === id && item.quantity < MAX_ITEMS) {
+        return { ...item, quantity: item.quantity + 1 }
+      }
+      return item
+    })
+    setCart(updatedCart)
+  }
+
   function clearCart() {
     setCart([])
   }
 
-  // 1. AQUÍ ESTÁN LAS DOS FUNCIONES QUE CONTROLAN EL MÁS Y EL MENOS
-  function increaseQuantity(id) {
-    const updatedCart = cart.map(item => {
-      if (item.id === id) {
-        return {
-          ...item,
-          quantity: item.quantity + 1
-        }
-      }
-      return item
-    })
-    setCart(updatedCart)
-  }
-
-  function decreaseQuantity(id) {
-    const updatedCart = cart.map(item => {
-      if (item.id === id && item.quantity > 1) {
-        return {
-          ...item,
-          quantity: item.quantity - 1
-        }
-      }
-      return item
-    })
-    setCart(updatedCart)
-  }
-
   return (
-    <>
-      {/* 2. REVISA QUE TU HEADER TENGA ESTAS 5 LÍNEAS EXACTAS PASADAS COMO PROPS */}
-      <Header
-        cart={cart}
-        clearCart={clearCart}
-        removeFromCart={removeFromCart}
-        increaseQuantity={increaseQuantity}
-        decreaseQuantity={decreaseQuantity}
-      />
+    <BrowserRouter>
+      <Routes>
+        {/* RUTA PRINCIPAL CON MAYÚSCULAS */}
+        <Route path="/GuitarSHOP" element={<Layout cart={cart} clearCart={clearCart} removeFromCart={removeFromCart} increaseQuantity={increaseQuantity} decreaseQuantity={decreaseQuantity} />}>
+          <Route index element={<Inicio addToCart={addToCart} />} />
+          <Route path="guitarras" element={<Tienda data={data} addToCart={addToCart} />} />
+          {/* Dentro del bloque de ruta /GuitarSHOP */}
+          <Route path="cursos" element={
+            <Suspense fallback={<div className="text-center text-white my-5">Cargando cursos...</div>}>
+              <Cursos />
+            </Suspense>
+          } />
 
-      <main className="container-xl mt-5">
-        <h2 className="text-center">Nuestra Colección</h2>
-        <div className="row mt-5">
-          {data.map((guitar) => (
-            <Guitar
-              key={guitar.id}
-              guitar={guitar}
-              addToCart={addToCart}
-            />
-          ))}
-        </div>
-      </main>
+          {/* Envolvemos Nosotros en Suspense para manejar la carga dinámica */}
+          <Route path="nosotros" element={
+            <Suspense fallback={<div className="text-center text-white my-5">Cargando sección...</div>}>
+              <Nosotros />
+            </Suspense>
+          } />
+          {/* Dentro del primer bloque de ruta /GuitarSHOP */}
+          <Route path="contacto" element={
+            <Suspense fallback={<div className="text-center text-white my-5">Cargando soporte...</div>}>
+              <Soporte />
+            </Suspense>
+          } />
 
-      <footer className="bg-dark mt-5 py-5">
-        <div className="container-xl">
-          <p className="text-white text-center fs-4 mt-4 m-md-0">GuitarLA - Todos los derechos Reservados</p>
-        </div>
-      </footer>
-    </>
+
+
+
+        </Route>
+
+        {/* RUTA ALTERNATIVA EN MINÚSCULAS */}
+        <Route path="/guitarshop" element={<Layout cart={cart} clearCart={clearCart} removeFromCart={removeFromCart} increaseQuantity={increaseQuantity} decreaseQuantity={decreaseQuantity} />}>
+          <Route index element={<Inicio addToCart={addToCart} />} />
+          <Route path="guitarras" element={<Tienda data={data} addToCart={addToCart} />} />
+
+
+          {/* Dentro del bloque de ruta /guitarshop */}
+          <Route path="cursos" element={
+            <Suspense fallback={<div className="text-center text-white my-5">Cargando cursos...</div>}>
+              <Cursos />
+            </Suspense>
+          } />
+          {/* Envolvemos Nosotros en Suspense para manejar la carga dinámica */}
+          <Route path="nosotros" element={
+            <Suspense fallback={<div className="text-center text-white my-5">Cargando sección...</div>}>
+              <Nosotros />
+            </Suspense>
+
+          } />
+
+          {/* Dentro del segundo bloque de ruta /guitarshop */}
+          <Route path="contacto" element={
+            <Suspense fallback={<div className="text-center text-white my-5">Cargando soporte...</div>}>
+              <Soporte />
+            </Suspense>
+          } />
+
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
-
-export default App
