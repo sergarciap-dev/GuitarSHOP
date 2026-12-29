@@ -21,7 +21,13 @@ export default function Header({
       <div className="container-xl">
         <div className="row align-items-center justify-content-between">
           <div className="col-3">
-            <Link to="/">src={`${import.meta.env.BASE_URL}img/logo.svg`}</Link>
+            <Link to="/">
+              <img
+                src={`${import.meta.env.BASE_URL}img/logo.svg`}
+                alt="Logo"
+                className="img-fluid"
+              />
+            </Link>
           </div>
           <nav className="col-9 d-flex justify-content-end align-items-center gap-4 navigation">
             <Link to="/" className={`nav-link ${path === "/" ? "active" : ""}`}>
@@ -47,12 +53,24 @@ export default function Header({
             </Link>
 
             <div style={{ position: "relative" }}>
-              <img
-                src={`${import.meta.env.BASE_URL}img/carrito.png`}
-                alt="Carrito"
-                style={{ cursor: "pointer", width: "32px" }}
-                onClick={() => setMostrarCarrito(!mostrarCarrito)}
-              />
+              <button
+                type="button"
+                aria-label="Abrir carrito"
+                onClick={() => setMostrarCarrito((prev) => !prev)}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  padding: 0,
+                  cursor: "pointer",
+                }}
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}img/carrito.png`}
+                  alt="Carrito"
+                  style={{ width: "32px" }}
+                />
+              </button>
+
               {mostrarCarrito && (
                 <div
                   className="carrito-desplegable"
@@ -62,22 +80,55 @@ export default function Header({
                     top: "100%",
                     background: "white",
                     padding: "20px",
-                    width: "300px",
+                    width: "320px",
                     zIndex: 999,
                     color: "black",
                   }}
                 >
                   {cart.length === 0 ? (
-                    <p>Carrito vacío</p>
+                    <p className="mb-0">Carrito vacío</p>
                   ) : (
                     <>
                       {cart.map((g) => (
-                        <p key={g.id}>
-                          {g.name} x{g.quantity} - ${g.price * g.quantity}
-                        </p>
+                        <div
+                          key={g.id}
+                          className="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom"
+                        >
+                          <div>
+                            <div className="fw-bold">{g.name}</div>
+                            <small>
+                              ${g.price} c/u · Subtotal: ${g.price * g.quantity}
+                            </small>
+                          </div>
+                          <div className="d-flex align-items-center gap-1">
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-dark"
+                              onClick={() => decreaseQuantity?.(g.id)}
+                            >
+                              -
+                            </button>
+                            <span className="px-1">{g.quantity}</span>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-dark"
+                              onClick={() => increaseQuantity?.(g.id)}
+                            >
+                              +
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-danger"
+                              onClick={() => removeFromCart?.(g.id)}
+                            >
+                              ×
+                            </button>
+                          </div>
+                        </div>
                       ))}
-                      <p>Total: ${cartTotal}</p>
+                      <p className="fw-bold">Total: ${cartTotal}</p>
                       <button
+                        type="button"
                         className="btn btn-dark w-100"
                         onClick={clearCart}
                       >
