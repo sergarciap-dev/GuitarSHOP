@@ -1,7 +1,4 @@
-// DETALLE CRÍTICO: Debe decir obligatoriamente "export default function Guitar"
 export default function Guitar({ guitar, addToCart }) {
-
-    // Desestructuramos las propiedades de cada guitarra de Supabase
     const { name, image, description, price } = guitar
 
     return (
@@ -9,7 +6,7 @@ export default function Guitar({ guitar, addToCart }) {
             <div className="col-4">
                 <img
                     className="img-fluid"
-                    src={`img/${image}.jpg`} // <-- Cambiado: sin la barra "/" al principio
+                    src={`/img/${image}.jpg`} // Corregido: ruta absoluta desde public
                     alt={`imagen guitarra ${name}`}
                 />
             </div>

@@ -1,59 +1,51 @@
-import { Link } from 'react-router-dom';
-
-export default function Inicio() {
+export default function Inicio({ guitarras, agregarCarrito }) {
     return (
-        <div className="page-container">
+        <div className="w-100 landing-wrapper">
+            <section className="cursos-hero-section">
+                <div className="container-xl">
+                    <span className="soporte-subtitulo mb-2 d-block">The ultimate collection</span>
+                    <h1 style={{ fontSize: '4.5rem', fontWeight: '900', letterSpacing: '-2.5px', color: '#ffffff' }}>GuitarLA</h1>
+                    <p className="cursos-hero-desc">
+                        Explora nuestra exclusiva selección de instrumentos legendarios, forjados para músicos exigentes.
+                    </p>
+                </div>
+            </section>
 
-            {/* SECCIÓN HERO (PRINCIPAL) */}
-            <section className="hero">
-                <div className="hero-overlay">
-                    <div className="hero-content">
-                        <h1 className="hero-title">
-                            LA GUITARRA <span className="highlight">PERFECTA</span> TE ESTÁ ESPERANDO
-                        </h1>
-                        <p className="hero-subtitle">
-                            Instrumentos seleccionados a mano y cursos online para llevar tu técnica al siguiente nivel.
-                        </p>
-                        <div className="button-group">
-                            <Link to="guitarras" className="primary-button">VER GUITARRAS</Link>
-                            <Link to="cursos" className="secondary-button">VER CURSOS</Link>
+            <main className="container-xl my-5 pt-4">
+                <header className="text-center mb-5">
+                    <span className="soporte-subtitulo mb-2 d-block">Handcrafted quality</span>
+                    <h2 className="fs-1 fw-black text-uppercase m-0 text-white">Nuestra Colección</h2>
+                    <p className="small text-secondary mt-1">Instrumentos icónicos, sonido inigualable.</p>
+                </header>
+
+                <div className="productos-grid-minimal">
+                    {guitarras && guitarras.map((guitarra) => (
+                        <div key={guitarra.id} className="producto-card-minimal">
+                            <div className="text-start">
+                                <img
+                                    className="producto-img-minimal"
+                                    src={`/img/${guitarra.image}.jpg`}
+                                    alt={`Imagen guitarra ${guitarra.name}`}
+                                />
+                                <h3 className="producto-title-minimal text-white mt-3">{guitarra.name}</h3>
+                                <p className="small mb-4 text-muted" style={{ lineHeight: '1.6', fontSize: '0.85rem' }}>
+                                    {guitarra.description}
+                                </p>
+                            </div>
+                            <div className="pt-3 border-top border-secondary border-opacity-10 d-flex justify-content-between align-items-center">
+                                <span className="producto-price-minimal fs-4 text-primary fw-bold">${guitarra.price}</span>
+                                <button
+                                    type="button"
+                                    className="btn btn-dark"
+                                    onClick={() => agregarCarrito(guitarra)}
+                                >
+                                    Añadir
+                                </button>
+                            </div>
                         </div>
-                    </div>
+                    ))}
                 </div>
-            </section>
-            {/* SECCIÓN EXPLORA GUITARLA */}
-            <section className="explora-section">
-                <h2 className="section-title">MÁS DE GUITAR LA</h2>
-
-                <div className="cards-grid tres-columnas">
-
-                    {/* Tarjeta 1 - NUEVA: TESTIMONIOS */}
-                    <div className="card testimonial-card">
-                        <h3 className="card-title">OPINIONES</h3>
-                        <p className="card-text">
-                            "Excelente atención y la guitarra llegó calibrada a la perfección. El curso de blues es increíble."
-                        </p>
-                        <span className="testimonial-author">— Carlos R., Cliente Feliz</span>
-                    </div>
-
-                    {/* Tarjeta 2 - NOSOTROS */}
-                    <div className="card">
-                        <h3 className="card-title">NOSOTROS</h3>
-                        <p className="card-text">Más de 20 años apasionados por la música, ofreciendo los mejores instrumentos.</p>
-
-                        {/* CAMBIAMOS "nosotros" POR "/GuitarSHOP/nosotros" */}
-                        <Link to="/GuitarSHOP/nosotros" className="card-link">CONÓCENOS →</Link>
-                    </div>
-
-                    {/* Tarjeta 3 - CONTACTO / SOPORTE */}
-                    <div className="card">
-                        <h3 className="card-title">SOPORTE</h3>
-                        <p className="card-text">¿Tienes dudas sobre los envíos o garantías? Nuestro equipo está listo para ayudarte.</p>
-                        <Link to="contacto" className="card-link">AYUDA Y SOPORTE →</Link>
-                    </div>
-
-                </div>
-            </section>
+            </main>
         </div>
     );
 }
