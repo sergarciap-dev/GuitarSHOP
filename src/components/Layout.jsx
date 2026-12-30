@@ -1,7 +1,20 @@
-import { Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Header from './Header';
 
-export default function Layout({ cart, clearCart, removeFromCart, increaseQuantity, decreaseQuantity }) {
+export default function Layout({ cart, clearCart, removeFromCart, increaseQuantity, decreaseQuantity, quitarPagados }) {
+    const location = useLocation();
+    const navigate = useNavigate();
+    const pago = location.state?.pago;
+
+    // Al volver de Stripe: se limpia solo lo pagado y se muestra un aviso
+    useEffect(() => {
+        const resultado = new URLSearchParams(location.search).get('pago');
+        if (!resultado) return;
+        if (resultado === 'exito') quitarPagados();
+        navigate(location.pathname, { replace: true, state: { pago: resultado } });
+    }, [location.search, location.pathname, navigate, quitarPagados]);
+
     return (
         <>
             {/* El Header global se renderiza siempre en todas las páginas de forma uniforme */}
@@ -14,6 +27,13 @@ export default function Layout({ cart, clearCart, removeFromCart, increaseQuanti
             />
 
             <main>
+                {pago && (
+                    <div className="container-xl pt-3">
+                        <div className={`alert ${pago === 'cancelado' ? 'alert-warning' : 'alert-success'} m-0`} role="status">
+                            {pago === 'cancelado' ? 'Cancelaste el pago. Tu carrito sigue guardado.' : '¡Gracias! Volviste desde Stripe después de pagar.'}
+                        </div>
+                    </div>
+                )}
                 <Outlet />
             </main>
 

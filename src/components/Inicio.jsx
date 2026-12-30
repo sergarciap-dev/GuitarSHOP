@@ -10,12 +10,14 @@ export default function Inicio({ guitarras, loading, error, agregarCarrito }) {
           <p className="cursos-hero-desc">
             Explora nuestra exclusiva selección de instrumentos legendarios, forjados para músicos exigentes.
           </p>
-          <Link to="/guitarras" className="btn btn-main mt-3">Ver guitarras</Link>
         </div>
       </section>
       <div className="container-xl page">
-        <h2 className="text-center mb-4">Nuestra colección</h2>
-        <Catalogo guitarras={guitarras} loading={loading} error={error} addToCart={agregarCarrito} />
+        <h2 className="text-center mb-4">Guitarras destacadas</h2>
+        <Catalogo guitarras={guitarras.slice(0, 4)} loading={loading} error={error} addToCart={agregarCarrito} />
+        <div className="text-center mt-4">
+          <Link to="/guitarras" className="btn btn-main">Ver todas las guitarras</Link>
+        </div>
       </div>
     </>
   );

@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, useCallback, lazy, Suspense } from "react";
 import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import { supabase } from "./lib/supabase";
 
@@ -11,6 +11,8 @@ const Cursos = lazy(() => import("./components/Cursos"));
 const Soporte = lazy(() => import("./components/Soporte"));
 
 const MAX_QTY = 5;
+// Cada curso se puede agregar una sola vez
+const maxDe = (item) => (item.esCurso ? 1 : MAX_QTY);
 
 export default function App() {
   const [data, setData] = useState([]);
@@ -19,7 +21,8 @@ export default function App() {
   const [cart, setCart] = useState(() => {
     try {
       const local = localStorage.getItem("cart");
-      return local ? JSON.parse(local) : [];
+      // Descarta cursos guardados con el precio antiguo en pesos
+      return local ? JSON.parse(local).filter((i) => !(i.esCurso && i.price > 1000)) : [];
     } catch {
       return [];
     }
@@ -66,7 +69,7 @@ export default function App() {
       const idx = prev.findIndex((g) => g.id === item.id);
       if (idx >= 0) {
         return prev.map((g, i) =>
-          i === idx ? { ...g, quantity: Math.min(MAX_QTY, g.quantity + 1) } : g,
+          i === idx ? { ...g, quantity: Math.min(maxDe(g), g.quantity + 1) } : g,
         );
       }
       return [...prev, { ...item, quantity: 1 }];
@@ -77,6 +80,8 @@ export default function App() {
     setCart((prev) => prev.filter((g) => g.id !== id));
   }
 
+  const quitarPagados = useCallback(() => setCart([]), []);
+
   function clearCart() {
     setCart([]);
   }
@@ -85,7 +90,7 @@ export default function App() {
     setCart((prev) =>
       prev.map((item) =>
         item.id === id
-          ? { ...item, quantity: Math.min(MAX_QTY, item.quantity + 1) }
+          ? { ...item, quantity: Math.min(maxDe(item), item.quantity + 1) }
           : item,
       ),
     );
@@ -110,6 +115,7 @@ export default function App() {
             <Layout
               cart={cart}
               clearCart={clearCart}
+              quitarPagados={quitarPagados}
               removeFromCart={removeFromCart}
               increaseQuantity={increaseQuantity}
               decreaseQuantity={decreaseQuantity}
@@ -150,7 +156,7 @@ export default function App() {
             path="cursos"
             element={
               <Suspense fallback={<div className="p-4">Cargando...</div>}>
-                <Cursos />
+                <Cursos cart={cart} agregarCarrito={addToCart} />
               </Suspense>
             }
           />

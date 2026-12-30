@@ -1,4 +1,4 @@
-function rutaImagen(image) {
+export function rutaImagen(image) {
   if (image?.startsWith("http")) return image;
   const nombre = String(image || "")
     .replace(/^\/?(img\/)?/, "")
