@@ -1,59 +1,39 @@
+/* GuitarLA: misma línea visual que LuthierDesk */
+:root { --ink: #171b21; --muted: #525a66; --line: #e2e5e9; --bg: #f3f4f6; --dark: #161a20; --bronze: #7a4f0e; --gold: #d9a441; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, sans-serif; }
+img { max-width: 100%; }
+a { color: var(--bronze); }
+h1, h2, h3, h4 { font-weight: 600; }
+.page { min-height: 70vh; padding-block: 2.5rem; }
+.muted { color: var(--muted); }
+.panel, .curso-row-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; }
+.curso-row-card { margin-bottom: 1rem; }
+.btn-main, .btn-main:hover, .btn-main:disabled { background: var(--bronze); border: 0; color: #fff; font-weight: 600; min-height: 44px; padding: .6rem 1.2rem; }
+.btn-main:hover { background: #5c3b0a; color: #fff; }
 
-/* --- RESET Y ESTILOS GLOBALES --- */
-body { background-color: #070707; color: white; font-family: 'Outfit', sans-serif; margin: 0; }
-img { max-width: 100%; height: auto; display: block; }
+.header { background: var(--dark); padding: 14px 0; }
+.header-logo img { height: 40px; width: auto; }
+.header .nav-link { color: #c9ced6; font-weight: 500; padding: .6rem 0; }
+.header .nav-link.active, .header .nav-link:hover { color: var(--gold); }
+.cart-toggle { min-height: 44px; padding: 0 1rem; background: transparent; border: 1px solid #3a414c; border-radius: 6px; color: #fff; }
+.carrito-desplegable { position: absolute; right: 0; top: calc(100% + 8px); z-index: 999; width: min(340px, 90vw); max-height: 70vh; overflow-y: auto; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; box-shadow: 0 12px 32px rgba(17,20,26,.18); }
 
-/* --- HEADER GLOBAL --- */
-.header { background-color: #000; padding: 20px 0; border-bottom: 1px solid #333; width: 100%; }
-.nav-link { color: white; text-decoration: none; font-weight: bold; }
-.nav-link.active { color: #e99401 !important; }
-.header .row { display: flex !important; align-items: center !important; }
+.cursos-hero-section { background: var(--dark); color: #fff; padding: 56px 0; text-align: center; }
+.cursos-hero-desc { max-width: 600px; margin: 1rem auto 0; color: #c9ced6; font-size: 1.1rem; }
+.soporte-subtitulo { color: var(--bronze); font-size: .9rem; font-weight: 600; }
+.cursos-hero-section .soporte-subtitulo { color: var(--gold); }
 
-/* --- CONTENEDOR PRINCIPAL (Evita solapamiento) --- */
-main { padding-top: 20px; min-height: 80vh; }
+.productos-grid-minimal { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+.producto-card-minimal { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; }
+.producto-img-minimal { width: 100%; height: 280px; object-fit: contain; }
+.producto-price-minimal { font-size: 1.4rem; font-weight: 600; }
 
-/* --- SECCIONES: CURSOS, SOPORTE E INICIO --- */
-.cursos-wrapper, .soporte-wrapper, .landing-wrapper { padding-top: 20px; }
-
-.cursos-hero-section {
-    background: linear-gradient(180deg, #111111 0%, #000000 100%);
-    padding: 60px 0;
-    text-align: center;
-    color: white;
-}
-
-.cursos-hero-desc {
-    max-width: 600px;
-    margin: 20px auto 0 auto;
-    color: #aaaaaa;
-    font-size: 1.1rem;
-}
-
-/* --- PRODUCTOS / TIENDA --- */
-.productos-grid-minimal {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  margin-top: 50px;
-}
-.producto-card-minimal { background: #090909; padding: 20px; border: 1px solid #222; }
-.producto-img-minimal { width: 100%; height: auto; }
-
-/* --- TARJETAS DE CURSOS --- */
-.curso-row-card {
-    background-color: #090909;
-    border: 1px solid #222;
-    padding: 30px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    color: white;
-}
-
-.soporte-subtitulo {
-    color: #e99401;
-    text-transform: uppercase;
-    font-weight: bold;
-    font-size: 0.9rem;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-}
+.soporte-form-card { display: flex; flex-direction: column; gap: .75rem; max-width: 560px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; }
+.soporte-input { width: 100%; border: 1px solid #c9ced6; border-radius: 6px; padding: .75rem; }
+.site-footer { background: var(--dark); color: #c9ced6; padding: 2.5rem 0; }
+.site-footer a { color: #c9ced6; text-decoration: none; }
+.site-footer a:hover { color: var(--gold); }
+.about-img { width: 100%; max-height: 380px; object-fit: cover; border-radius: 8px; }
+.stat { font-size: 2.2rem; font-weight: 700; color: var(--bronze); margin: 0; }
+.timeline { border-left: 3px solid var(--gold); padding-left: 1.25rem; height: 100%; }
+button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

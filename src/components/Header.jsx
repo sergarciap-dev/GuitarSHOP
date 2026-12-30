@@ -19,19 +19,21 @@ export default function Header({
   return (
     <header className="header">
       <div className="container-xl">
-        <div className="row align-items-center justify-content-between">
-          <div className="col-3">
+        <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div className="header-logo">
             <Link to="/">
               <img
                 src={`${import.meta.env.BASE_URL}img/logo.svg`}
                 alt="Logo"
-                className="img-fluid"
               />
             </Link>
           </div>
-          <nav className="col-9 d-flex justify-content-end align-items-center gap-4 navigation">
+          <nav className="d-flex flex-wrap align-items-center gap-4 navigation">
             <Link to="/" className={`nav-link ${path === "/" ? "active" : ""}`}>
               Inicio
+            </Link>
+            <Link to="/guitarras" className={`nav-link ${path.includes("guitarras") ? "active" : ""}`}>
+              Guitarras
             </Link>
             <Link
               to="/nosotros"
@@ -55,35 +57,16 @@ export default function Header({
             <div style={{ position: "relative" }}>
               <button
                 type="button"
-                aria-label="Abrir carrito"
+                className="cart-toggle"
+                aria-expanded={mostrarCarrito}
                 onClick={() => setMostrarCarrito((prev) => !prev)}
-                style={{
-                  background: "transparent",
-                  border: "none",
-                  padding: 0,
-                  cursor: "pointer",
-                }}
               >
-                <img
-                  src={`${import.meta.env.BASE_URL}img/carrito.png`}
-                  alt="Carrito"
-                  style={{ width: "32px" }}
-                />
+                Carrito ({cart.reduce((n, item) => n + item.quantity, 0)})
               </button>
 
               {mostrarCarrito && (
                 <div
                   className="carrito-desplegable"
-                  style={{
-                    position: "absolute",
-                    right: 0,
-                    top: "100%",
-                    background: "white",
-                    padding: "20px",
-                    width: "320px",
-                    zIndex: 999,
-                    color: "black",
-                  }}
                 >
                   {cart.length === 0 ? (
                     <p className="mb-0">Carrito vacío</p>
@@ -118,7 +101,7 @@ export default function Header({
                             </button>
                             <button
                               type="button"
-                              className="btn btn-sm btn-danger"
+                              className="btn btn-sm btn-outline-danger"
                               onClick={() => removeFromCart?.(g.id)}
                             >
                               ×
@@ -129,10 +112,10 @@ export default function Header({
                       <p className="fw-bold">Total: ${cartTotal}</p>
                       <button
                         type="button"
-                        className="btn btn-dark w-100"
+                        className="btn btn-outline-secondary w-100"
                         onClick={clearCart}
                       >
-                        Vaciar
+                        Vaciar carrito
                       </button>
                     </>
                   )}

@@ -1,27 +1,26 @@
+function rutaImagen(image) {
+  if (image?.startsWith("http")) return image;
+  const nombre = String(image || "")
+    .replace(/^\/?(img\/)?/, "")
+    .replace(/\.jpg$/i, "");
+  return `${import.meta.env.BASE_URL}img/${nombre}.jpg`;
+}
+
 export default function Guitar({ guitar, addToCart }) {
-  const { name, image, description, price } = guitar;
+  const { name, image, description, price, stock } = guitar;
+  const agotada = stock !== undefined && stock !== null && Number(stock) <= 0;
 
   return (
-    <div className="col-md-6 col-lg-4 my-4 row align-items-center">
-      <div className="col-4">
-        <img
-          className="img-fluid"
-          src={`${import.meta.env.BASE_URL}img/${image}.jpg`} // Corregido: ruta absoluta desde public
-          alt={`imagen guitarra ${name}`}
-        />
-      </div>
-      <div className="col-8">
-        <h3 className="text-black fs-4 fw-bold text-uppercase">{name}</h3>
-        <p>{description}</p>
-        <p className="fw-black text-primary fs-3">${price}</p>
-        <button
-          type="button"
-          className="btn btn-dark w-100"
-          onClick={() => addToCart(guitar)}
-        >
-          Agregar al Carrito
+    <article className="producto-card-minimal">
+      <img className="producto-img-minimal" src={rutaImagen(image)} alt={`Guitarra ${name}`} loading="lazy" />
+      <h3 className="h5 mt-3">{name}</h3>
+      <p className="small muted flex-grow-1">{description}</p>
+      <div className="pt-3 border-top d-flex justify-content-between align-items-center">
+        <span className="producto-price-minimal">${price}</span>
+        <button type="button" className="btn btn-main" disabled={agotada} onClick={() => addToCart(guitar)}>
+          {agotada ? "Agotada" : "Agregar al carrito"}
         </button>
       </div>
-    </div>
+    </article>
   );
 }

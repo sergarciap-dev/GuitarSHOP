@@ -17,22 +17,21 @@ export default function Layout({ cart, clearCart, removeFromCart, increaseQuanti
                 <Outlet />
             </main>
 
-            <footer className="bg-dark mt-5 py-5" style={{ borderTop: '1px solid #1f1f1f' }}>
+            <footer className="site-footer">
                 <div className="container-xl">
                     <div className="row align-items-center g-4">
                         <div className="col-md-6 text-center text-md-start">
-                            <p className="text-white fs-5 m-0">GuitarLA - Todos los derechos Reservados</p>
+                            <p className="m-0">GuitarLA - Todos los derechos Reservados</p>
                         </div>
                         <div className="col-md-6 text-center text-md-end">
                             <div className="d-flex justify-content-center justify-content-md-end gap-4">
-                                <a href="https://www.instagram.com" target="_blank" rel="noreferrer" className="text-uppercase fw-semibold small tracking-wider text-decoration-none custom-footer-link" style={{ color: '#94a3b8' }}>Instagram</a>
-                                <a href="https://www.youtube.com" target="_blank" rel="noreferrer" className="text-uppercase fw-semibold small tracking-wider text-decoration-none custom-footer-link" style={{ color: '#94a3b8' }}>YouTube</a>
-                                <a href="https://www.facebook.com" target="_blank" rel="noreferrer" className="text-uppercase fw-semibold small tracking-wider text-decoration-none custom-footer-link" style={{ color: '#94a3b8' }}>Facebook</a>
+                                <a href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+                                <a href="https://www.youtube.com" target="_blank" rel="noreferrer">YouTube</a>
+                                <a href="https://www.facebook.com" target="_blank" rel="noreferrer">Facebook</a>
                             </div>
                         </div>
                     </div>
                 </div>
-                <style>{`.custom-footer-link:hover { color: #e99401 !important; }`}</style>
             </footer>
         </>
     );
